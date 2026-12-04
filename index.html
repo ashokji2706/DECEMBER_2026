@@ -47,47 +47,7 @@ main{max-width:480px;margin:0 auto;padding:18px 16px 40px}
 .card.nf{border-color:var(--red);box-shadow:0 6px 18px rgba(217,54,54,.15)}
 .card.nf h3{color:var(--red);font-size:20px;margin-bottom:6px}
 .card.nf p{color:var(--muted);font-weight:600;line-height:1.45}
-/* ---- mini-game ---- */
-.gm{margin-top:16px;border-radius:18px;padding:14px;color:#fff;text-align:center;background:linear-gradient(120deg,#ff2d95,#7b2ff7,#1fa2ff,#ff2d95);background-size:300% 100%;animation:disco 6s linear infinite;box-shadow:0 6px 18px rgba(123,47,247,.35)}
-.gm[hidden],.gm [hidden]{display:none!important}
-@keyframes disco{0%{background-position:0 50%}100%{background-position:100% 50%}}
-.gt{font-size:21px;font-weight:900;letter-spacing:.5px;text-shadow:2px 2px 0 rgba(0,0,0,.35);display:inline-block;animation:wig 1.1s ease-in-out infinite}
-@keyframes wig{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.06)}}
-.gs{display:flex;justify-content:space-around;margin:10px 0 8px;font-weight:800;font-size:14px}
-.gs b{display:inline-block;min-width:28px;color:var(--gold);font-size:18px}
-.kit{display:flex;gap:5px;justify-content:center;margin-bottom:8px}
-.kit span{flex:1;font-size:11px;font-weight:800;padding:5px 2px;border-radius:8px;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);transition:.2s}
-.kit span.on{background:#1fcf6a;border-color:#fff;color:#04301a;transform:scale(1.06)}
-.combo{min-height:22px;font-weight:900;color:var(--gold);text-shadow:1px 1px 0 #000}
-.area{position:relative;height:270px;margin:6px 0 10px;overflow:hidden;background:#12082b;border:3px dashed var(--gold);border-radius:14px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.area.shake{animation:shk .4s}
-@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
-.hurry{position:absolute;top:8px;left:0;right:0;font-weight:900;font-size:20px;color:#ff4d4d;animation:wig .5s infinite;pointer-events:none;z-index:3}
-.it{position:absolute;width:74px;text-align:center;cursor:pointer;animation:dance .6s ease-in-out infinite,appear .25s both;-webkit-tap-highlight-color:transparent}
-.it.fast{animation-duration:.3s,.25s}
-.it .g{display:flex;align-items:center;justify-content:center;height:44px;font-size:34px;line-height:1}
-.it .l{display:inline-block;margin-top:2px;font-size:11px;font-weight:800;padding:2px 6px;border-radius:8px;background:#3d2b8f;color:#fff;white-space:nowrap}
-.it.bad .l{background:var(--red)}
-.it.tk .l{background:#ff8a00;color:#2b1700}
-@keyframes dance{0%,100%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(10deg) translateY(-6px)}}
-@keyframes appear{0%{opacity:0;scale:.3}100%{opacity:1;scale:1}}
-.rub{display:block;width:36px;height:20px;border-radius:5px;background:linear-gradient(90deg,#4aa3ff 0 35%,#ff8fc4 35% 100%);border:2px solid #fff}
-.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;width:28px;height:38px;padding:13px 3px 3px;border-radius:5px;background:#333;border:2px solid #aaa;position:relative}
-.calc:before{content:"";position:absolute;top:3px;left:3px;right:3px;height:7px;background:#9fe870;border-radius:2px}
-.calc u{background:#ddd;border-radius:1px}
-.pp{position:absolute;z-index:4;font-weight:900;font-size:16px;color:var(--gold);text-shadow:1px 1px 0 #000;white-space:nowrap;pointer-events:none;transform:translateX(-50%);animation:rise .9s forwards}
-.pp.bd{color:#ff6b6b}
-@keyframes rise{0%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-46px}}
-.gbtn{width:100%;font-size:17px;font-weight:900;padding:13px;border:0;border-radius:12px;background:var(--gold);color:#3a2500;box-shadow:0 4px 0 #b39500;cursor:pointer}
-.gbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #b39500}
-.gbtn:disabled{opacity:.85;cursor:default;transform:none;box-shadow:0 4px 0 #b39500}
-.leg{margin-top:9px;font-size:11.5px;font-weight:700;line-height:1.4;opacity:.95}
-#gend{background:rgba(0,0,0,.4);border-radius:12px;padding:10px;margin-bottom:10px;font-weight:800;line-height:1.5}
-#gend .rk{font-size:19px;color:var(--gold)}
-#gend .nb{display:inline-block;margin:4px 0;background:var(--gold);color:#3a2500;border-radius:999px;padding:3px 12px}
-#gend .fin{margin-top:8px;background:var(--gold);color:#3a2500;border-radius:10px;padding:9px;font-weight:900}
-@media (prefers-reduced-motion:reduce){.tile,.tile::after,.gm,.gt,.it,.hurry,.area.shake{animation:none!important}.pp{animation:none!important;opacity:1}}
-@media (prefers-reduced-motion:reduce){.it{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tile,.tile::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -105,16 +65,6 @@ main{max-width:480px;margin:0 auto;padding:18px 16px 40px}
     <div class="msg" id="msg"></div>
   </div>
   <div id="results" aria-live="polite"></div>
-  <section class="gm" id="game" hidden>
-    <div class="gt">🎒 PACK YOUR EXAM KIT</div>
-    <div class="gs"><span>Score <b id="gsc">0</b></span><span>Time <b id="gtm">30</b></span><span>Best <b id="gbs">0</b></span></div>
-    <div class="kit" id="gkit"></div>
-    <div class="combo" id="gcombo"></div>
-    <div class="area" id="garea"><div class="hurry" id="ghurry" hidden>⏰ HURRY UP! ⏰</div></div>
-    <div id="gend" hidden></div>
-    <button class="gbtn" id="gbtn" type="button">▶ START GAME</button>
-    <div class="leg">Kit items +1 · 🎫 Hall ticket +5 · Full kit bonus +10 · 📱 Phone −3 · 📜 Bit paper −3</div>
-  </section>
 </main>
 <script>
 // [reg, dateIdx, session(0=FN,1=AN), room, seat, name, subjectIdx]
@@ -142,18 +92,17 @@ function cardTick(n){
   document.querySelectorAll(".cdbox").forEach(el=>{const w=win(+el.dataset.d,+el.dataset.s);
     el.textContent=n<w.start?"Exam starts in "+fmt(w.start-n):n<w.end?"Exam in progress":"Exam over";});
 }
-function tick(){const n=now();headerTick(n);cardTick(n);gameGuard();}
+function tick(){const n=now();headerTick(n);cardTick(n);}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const inp=document.getElementById("reg"),res=document.getElementById("results"),msg=document.getElementById("msg");
-let hitsNow=null;
 function show(){
   const v=inp.value.trim();
-  if(!/^\d{9}$/.test(v)){msg.textContent="Enter 9 digits";res.innerHTML="";setHits(null);return;}
+  if(!/^\d{9}$/.test(v)){msg.textContent="Enter 9 digits";res.innerHTML="";return;}
   msg.textContent="";
   const all=(IDX[v]||[]).slice().sort((a,b)=>a[1]-b[1]||a[2]-b[2]),n0=now();
   const live=all.find(r=>win(r[1],r[2]).end>n0),hits=live?all.filter(r=>r[1]===live[1]):[];
-  if(all.length&&!live){res.innerHTML='<div class="card nf"><h3>No upcoming exams</h3><p>All exams for register number <b>'+v+'</b> are over. All the best for your results!</p></div>';setHits(null);return;}
-  if(!hits.length){res.innerHTML='<div class="card nf"><h3>Not found</h3><p>Register number <b>'+v+'</b> is not in the seating list for 04/12/2026 – 12/12/2026. Please check the number, or contact the exam office.</p></div>';setHits(null);return;}
+  if(all.length&&!live){res.innerHTML='<div class="card nf"><h3>No upcoming exams</h3><p>All exams for register number <b>'+v+'</b> are over. All the best for your results!</p></div>';return;}
+  if(!hits.length){res.innerHTML='<div class="card nf"><h3>Not found</h3><p>Register number <b>'+v+'</b> is not in the seating list for 04/12/2026 – 12/12/2026. Please check the number, or contact the exam office.</p></div>';return;}
   res.innerHTML=hits.map(r=>{
     const room=r[3]==="SCRIBE ROOM"?'<div class="val small">SCRIBE ROOM</div>':'<div class="val">'+esc(r[3])+'</div>';
     return '<div class="card"><span class="tag">'+dmy(DATES[r[1]])+' · '+SL[r[2]].tag+'</span>'+
@@ -162,88 +111,15 @@ function show(){
     '<div class="row"><span class="k">Register Number</span><span class="v">'+r[0]+'</span><span class="k">Name</span><span class="v">'+esc(r[5])+'</span></div>'+
     '<div class="row"><span class="k">Subject</span><span class="v">'+esc(SUBJ[r[6]])+'</span></div>'+
     '<div class="cdbox" data-d="'+r[1]+'" data-s="'+r[2]+'"></div><div class="best">All the best for your exam!</div></div>';}).join("");
-  cardTick(now());setHits(hits);
+  cardTick(now());
 }
-function clearAll(){inp.value="";res.innerHTML="";msg.textContent="";setHits(null);}
+function clearAll(){inp.value="";res.innerHTML="";msg.textContent="";}
 inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,9);msg.textContent="";
-  if(inp.value.length===9)show(); else{res.innerHTML="";setHits(null);}});
+  if(inp.value.length===9)show(); else{res.innerHTML="";}});
 inp.addEventListener("keydown",e=>{if(e.key==="Enter")show();});
 document.getElementById("submit").onclick=show;
 document.getElementById("clear").onclick=()=>{clearAll();inp.focus();};
 
-/* ================= MINI-GAME: PACK YOUR EXAM KIT ================= */
-const $=id=>document.getElementById(id),gm=$("game"),area=$("garea"),gend=$("gend"),gbtn=$("gbtn"),gcombo=$("gcombo");
-const KIT=["Pen","Pencil","Rubber","Calculator","Scale"],DUR=30000,WORDS=["Got it!","Packed!","Semma!","Mass! 🔥","Super!"];
-const KITIT=[{n:"Pen",k:0,g:"🖊️"},{n:"Pencil",k:1,g:"✏️"},{n:"Rubber",k:2,h:'<i class="rub"></i>'},
- {n:"Calculator",k:3,h:'<i class="calc"><u></u><u></u><u></u><u></u></i>'},{n:"Scale",k:4,g:"📏"}];
-const TICKET={n:"Hall ticket",g:"🎫",t:1};
-const TRAPS=[{n:"Phone",g:"📱",bad:1,say:["No phones! 📵","Squad is coming!"]},{n:"Bit paper",g:"📜",bad:1,say:["Caught red-handed!","Debarred!"]}];
-const RANKS=[[70,"🥷 Exam Ninja"],[45,"🦸 Super Student"],[25,"🐒 Monkey Mode"],[10,"🐢 Turbo Turtle"],[0,"😴 Sleepy Panda"]];
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-let running=false,played=false,blocked=false,score=0,streak=0,got=[],full=false,tEnd=0,tmr=null,spw=null,best=0;
-try{best=+localStorage.getItem("examKitBest")||0}catch(e){}
-try{played=localStorage.getItem("examKitPlayed")==="1"}catch(e){}
-if(played)lock();
-$("gbs").textContent=best;
-$("gkit").innerHTML=KIT.map(n=>"<span>"+n+"</span>").join("");
-function setHits(h){hitsNow=h;if(!h){if(running){stopGame();lock();}if(blocked){blocked=false;gend.hidden=true;gend.innerHTML=""}gm.hidden=true;return;}gameGuard();}
-function gameGuard(){
-  if(!hitsNow)return;
-  const n=now(),w=hitsNow.map(r=>win(r[1],r[2])),prog=w.some(x=>n>=x.start&&n<x.end),up=w.some(x=>n<x.start);
-  if(running&&prog){stopGame();blocked=true;played=true;try{localStorage.setItem("examKitPlayed","1")}catch(e){}lock();
-    gend.hidden=false;gend.innerHTML='<div class="fin">📵 Exam time! Phone in the bag, pen in the hand. All the best! 🍀</div>';gm.hidden=false;return;}
-  if(blocked){gm.hidden=false;return;}
-  gm.hidden=!(!prog&&up);
-}
-function lock(){gbtn.disabled=true;gbtn.textContent="📚 Now focus on your studies";}
-function pop(txt,x,y,bad){const p=document.createElement("div");p.className="pp"+(bad?" bd":"");p.textContent=txt;
-  p.style.left=Math.max(50,Math.min(area.clientWidth-50,x))+"px";p.style.top=y+"px";area.appendChild(p);setTimeout(()=>p.remove(),950);}
-function slots(){[...$("gkit").children].forEach((s,i)=>s.classList.toggle("on",!!got[i]));}
-function setScore(){$("gsc").textContent=score;}
-function prog(){return Math.min(1,1-(tEnd-Date.now())/DUR);}
-function spawn(){
-  if(!running)return;
-  const p=prog(),r=Math.random(),it=r<.1?TICKET:r<.38?pick(TRAPS):pick(KITIT);
-  const el=document.createElement("div");
-  el.className="it"+(it.bad?" bad":"")+(it.t?" tk fast":"");
-  el.innerHTML='<div class="g">'+(it.h||it.g)+'</div><span class="l">'+it.n+'</span>';
-  el.style.left=Math.random()*(area.clientWidth-74)+"px";el.style.top=(Math.random()*(area.clientHeight-86)+(p>.83?22:0))+"px";
-  el.style.animationDelay=(-Math.random()*.6)+"s,0s";
-  el.addEventListener("pointerdown",e=>{e.preventDefault();if(!running||!el.parentNode)return;const x=el.offsetLeft+37,y=el.offsetTop;el.remove();hit(it,x,y);});
-  area.appendChild(el);
-  setTimeout(()=>el.remove(),(1800-900*p)*(it.t?.55:1));
-  spw=setTimeout(spawn,(760-420*p)*(.8+Math.random()*.4));
-}
-function hit(it,x,y){
-  if(it.bad){score=Math.max(0,score-3);streak=0;gcombo.textContent="";pop(pick(it.say)+" −3",x,y,1);
-    area.classList.remove("shake");void area.offsetWidth;area.classList.add("shake");
-    try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}setScore();return;}
-  streak++;let pts=it.t?5:1;if(streak>=5)pts++;score+=pts;
-  pop(pick(WORDS)+" +"+pts,x,y);
-  gcombo.textContent=streak>=3?"🔥 x"+streak+" COMBO 🔥"+(streak>=5?" +1 bonus":""):"";
-  if(it.k!=null&&!got[it.k]){got[it.k]=1;slots();
-    if(!full&&got.filter(Boolean).length===5){full=true;score+=10;setTimeout(()=>pop("🎒 FULL KIT PACKED! +10",area.clientWidth/2,area.clientHeight/2),250);}}
-  setScore();
-}
-function stopGame(){running=false;clearInterval(tmr);clearTimeout(spw);area.querySelectorAll(".it").forEach(e=>e.remove());$("ghurry").hidden=true;gcombo.textContent="";}
-function startGame(){
-  if(running||played)return;
-  running=true;played=true;try{localStorage.setItem("examKitPlayed","1")}catch(e){}score=0;streak=0;got=[];full=false;setScore();slots();gend.hidden=true;gend.innerHTML="";
-  gbtn.disabled=true;gbtn.textContent="🎮 Playing…";tEnd=Date.now()+DUR;$("gtm").textContent=30;
-  tmr=setInterval(()=>{const left=tEnd-Date.now();$("gtm").textContent=Math.max(0,Math.ceil(left/1000));
-    $("ghurry").hidden=!(left<=5000&&left>0);if(left<=0)endGame();},100);
-  spawn();
-}
-function endGame(){
-  stopGame();lock();$("gtm").textContent=0;
-  const rank=RANKS.find(r=>score>=r[0])[1],isBest=score>best,miss=KIT.filter((n,i)=>!got[i]);
-  if(isBest){best=score;try{localStorage.setItem("examKitBest",String(best))}catch(e){}$("gbs").textContent=best;}
-  gend.innerHTML='<div class="rk">'+rank+' · '+score+' pts</div>'+(isBest?'<div class="nb">🏆 NEW BEST!</div>':'')+
-    (miss.length?'<div>Don\'t forget: '+miss.join(", ")+'!</div>':'')+
-    '<div class="fin">📚 Game over! Phone down, books up. Focus on your studies. You can do it! 💪</div>';
-  gend.hidden=false;
-}
-gbtn.addEventListener("click",startGame);
 tick();setInterval(tick,1000);
 </script>
 </body>
